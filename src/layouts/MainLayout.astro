@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "1st Venezuela Project Fair 2027 | Rotary Districts 4370 & 4380",
+  description = "Official landing page of the 1st Venezuela Project Fair. March 5-6, 2027 in Margarita Island, Venezuela. Rotary International Districts 4370 & 4380.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="Rotary, Venezuela, Project Fair, Margarita Island, Rotary International, District 4370, District 4380, Global Grants, March 2027" />
+    <meta name="author" content="Rotary International Districts 4370 & 4380" />
+    <meta name="theme-color" content="#00205b" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rotaryprojectfairvenezuela.org/" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/logo.webp" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="/img/logo.webp" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://my.rotary.org/favicon-32x32.png?v=dcf63410fce77e4a51ba11a9b721bd3e" />
+
+    <title>{title}</title>
+
+    <!-- Google Fonts: Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style is:global>
+      /* Reglas de visibilidad bilingüe instantánea */
+      html[lang="en"] .lang-es {
+        display: none !important;
+      }
+      html[lang="es"] .lang-en {
+        display: none !important;
+      }
+    </style>
+
+    <script is:inline>
+      // Restaurar preferencia de idioma antes del primer render
+      const savedLang = localStorage.getItem('rotary_lang') || 'en';
+      document.documentElement.lang = savedLang;
+    </script>
+  </head>
+  <body class="bg-white text-[#1a1a1a] antialiased selection:bg-[#019fcb] selection:text-white">
+    <slot />
+
+    <script>
+      // Control interactivo del selector de idiomas
+      function initLanguageSwitcher() {
+        const toggleBtns = document.querySelectorAll('.lang-toggle-btn');
+        
+        function updateButtons(lang: string) {
+          toggleBtns.forEach((btn) => {
+            const enLabel = btn.querySelector('.btn-label-en');
+            const esLabel = btn.querySelector('.btn-label-es');
+            if (lang === 'es') {
+              enLabel?.classList.remove('font-bold', 'text-[#019fcb]');
+              enLabel?.classList.add('text-gray-400');
+              esLabel?.classList.add('font-bold', 'text-[#019fcb]');
+              esLabel?.classList.remove('text-gray-400');
+            } else {
+              esLabel?.classList.remove('font-bold', 'text-[#019fcb]');
+              esLabel?.classList.add('text-gray-400');
+              enLabel?.classList.add('font-bold', 'text-[#019fcb]');
+              enLabel?.classList.remove('text-gray-400');
+            }
+          });
+        }
+
+        const currentLang = document.documentElement.lang || 'en';
+        updateButtons(currentLang);
+
+        toggleBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const newLang = document.documentElement.lang === 'es' ? 'en' : 'es';
+            document.documentElement.lang = newLang;
+            localStorage.setItem('rotary_lang', newLang);
+            updateButtons(newLang);
+            window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: newLang } }));
+          });
+        });
+      }
+
+      // Animación Dinámica de Botones con GSAP (Overwrite / Dynamic Tweens)
+      import gsap from 'gsap';
+
+      function initDynamicButtonTweens() {
+        const buttons = document.querySelectorAll('.gsap-dynamic-btn');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('mousemove', (e: Event) => {
+            const mouseEvent = e as MouseEvent;
+            const rect = (btn as HTMLElement).getBoundingClientRect();
+            const relX = mouseEvent.clientX - rect.left - rect.width / 2;
+            const relY = mouseEvent.clientY - rect.top - rect.height / 2;
+
+            gsap.to(btn, {
+              x: relX * 0.18,
+              y: relY * 0.22,
+              scale: 1.035,
+              duration: 0.3,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            });
+          });
+
+          btn.addEventListener('mouseleave', () => {
+            gsap.to(btn, {
+              x: 0,
+              y: 0,
+              scale: 1,
+              duration: 0.65,
+              ease: 'elastic.out(1.1, 0.4)',
+              overwrite: 'auto',
+            });
+          });
+
+          btn.addEventListener('mousedown', () => {
+            gsap.to(btn, {
+              scale: 0.96,
+              duration: 0.15,
+              overwrite: 'auto',
+            });
+          });
+        });
+      }
+
+      initLanguageSwitcher();
+      initDynamicButtonTweens();
+      document.addEventListener('astro:page-load', () => {
+        initLanguageSwitcher();
+        initDynamicButtonTweens();
+      });
+    </script>
+  </body>
+</html>
