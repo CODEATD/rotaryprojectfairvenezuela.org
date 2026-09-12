@@ -1,0 +1,94 @@
+---
+import { translations } from '../data/i18n';
+
+const { en, es } = translations;
+---
+
+<section id="faq" class="py-20 sm:py-28 bg-white relative">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#019fcb]/10 text-[#019fcb] text-xs font-bold uppercase tracking-wider mb-3">
+        <span class="lang-en">{en.faq.badge}</span>
+        <span class="lang-es">{es.faq.badge}</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-4">
+        <span class="lang-en">Frequently Asked <strong class="font-semibold text-[#00205b]">Questions</strong></span>
+        <span class="lang-es">Preguntas <strong class="font-semibold text-[#00205b]">Frecuentes</strong></span>
+      </h2>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+        <span class="lang-en">{en.faq.subtitle}</span>
+        <span class="lang-es">{es.faq.subtitle}</span>
+      </p>
+    </div>
+
+    <!-- Accordion Items -->
+    <div class="space-y-4">
+      {en.faq.items.map((item, index) => (
+        <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden transition-colors duration-200 hover:border-[#019fcb]/40">
+          <button
+            type="button"
+            class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-gray-900 focus:outline-none cursor-pointer"
+            aria-expanded="false"
+          >
+            <span class="text-base sm:text-lg">
+              <span class="lang-en">{item.question}</span>
+              <span class="lang-es">{es.faq.items[index].question}</span>
+            </span>
+            <span class="faq-icon w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0 transition-transform duration-300 text-[#019fcb]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          
+          <div class="faq-panel hidden px-6 pb-6 pt-1 text-sm sm:text-base text-gray-600 leading-relaxed border-t border-gray-100/60">
+            <span class="lang-en">{item.answer}</span>
+            <span class="lang-es">{es.faq.items[index].answer}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function setupFaq() {
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('.faq-trigger');
+      const panel = item.querySelector('.faq-panel');
+      const icon = item.querySelector('.faq-icon');
+
+      if (trigger && panel && icon) {
+        trigger.addEventListener('click', () => {
+          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+          // Cerrar los demás acordeones para mantener orden
+          faqItems.forEach(otherItem => {
+            const otherTrigger = otherItem.querySelector('.faq-trigger');
+            const otherPanel = otherItem.querySelector('.faq-panel');
+            const otherIcon = otherItem.querySelector('.faq-icon');
+            if (otherTrigger && otherPanel && otherIcon) {
+              otherTrigger.setAttribute('aria-expanded', 'false');
+              otherPanel.classList.add('hidden');
+              otherIcon.classList.remove('rotate-180', 'bg-[#019fcb]', 'text-white');
+            }
+          });
+
+          if (!isExpanded) {
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.classList.remove('hidden');
+            icon.classList.add('rotate-180', 'bg-[#019fcb]', 'text-white');
+          }
+        });
+      }
+    });
+  }
+
+  setupFaq();
+  document.addEventListener('astro:page-load', setupFaq);
+</script>

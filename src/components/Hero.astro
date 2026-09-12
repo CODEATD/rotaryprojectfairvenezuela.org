@@ -1,0 +1,148 @@
+---
+import { translations } from '../data/i18n';
+import Carousel3D from './Carousel3D.astro';
+
+const { en, es } = translations;
+---
+
+<section id="hero" class="hero-wrapper pt-28 sm:pt-36 pb-6 select-none">
+  
+  <!-- Hero Content (Limpio, fiel al original de index.html) -->
+  <div class="hero-content max-w-4xl mx-auto px-4">
+    
+    <!-- Título Principal -->
+    <h1 class="hero__title text-3xl sm:text-5xl lg:text-6xl font-normal text-[#1a1a1a] tracking-tight leading-[1.15] mb-2">
+      <span class="block font-medium">VENEZUELA 1ST PROJECT FAIR</span>
+      <span class="block text-xl sm:text-2xl lg:text-3xl text-[#555555] font-light mt-1">
+        (Districts 4370 and 4380)
+      </span>
+    </h1>
+
+    <!-- Subtítulo / Save The Date -->
+    <p class="hero__subtitle text-sm sm:text-base text-[#555555] leading-relaxed mt-4 mb-6">
+      <strong class="text-[#1a1a1a] tracking-widest text-xs uppercase block mb-0.5">
+        <span class="lang-en">SAVE THE DATE</span>
+        <span class="lang-es">RESERVA LA FECHA</span>
+      </strong>
+      <span class="font-medium text-[#1a1a1a]">
+        <span class="lang-en">MARCH 5th and 6th, 2027 • Margarita Island</span>
+        <span class="lang-es">5 Y 6 DE MARZO DE 2027 • Isla de Margarita</span>
+      </span>
+    </p>
+
+    <!-- CTAs con animaciones dinámicas GSAP Overwrite -->
+    <div class="flex flex-wrap items-center justify-center gap-3.5 mb-2">
+      
+      <!-- Botón Primario: Newsletter -->
+      <a
+        href="#newsletter"
+        class="gsap-dynamic-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#019fcb] text-white text-sm font-semibold tracking-wide shadow-sm hover:shadow-lg transition-all"
+        style="box-shadow: 0 4px 16px rgba(1, 159, 203, 0.35);"
+      >
+        <span class="lang-en">{en.hero.ctaPrimary}</span>
+        <span class="lang-es">{es.hero.ctaPrimary}</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
+      </a>
+
+      <!-- Botón Secundario: Descubrir Margarita -->
+      <a
+        href="#venue"
+        class="gsap-dynamic-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1a1a1a] text-sm font-medium border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all shadow-sm"
+      >
+        <span class="lang-en">{en.hero.ctaSecondary}</span>
+        <span class="lang-es">{es.hero.ctaSecondary}</span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- 3D Panoramic Curved Carousel (Geometría Cilíndrica Exacta) -->
+  <div class="w-full mt-1">
+    <Carousel3D />
+  </div>
+
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  function initHeroAnimations() {
+    // 1. Animación de entrada fluida para textos del Hero
+    const title = document.querySelector('.hero__title');
+    const subtitle = document.querySelector('.hero__subtitle');
+    const btns = document.querySelectorAll('.hero-content .gsap-dynamic-btn');
+
+    if (title && subtitle) {
+      gsap.fromTo(
+        [title, subtitle],
+        { y: 25, opacity: 0 },
+        {
+          duration: 1,
+          y: 0,
+          opacity: 1,
+          stagger: 0.15,
+          ease: 'power3.out',
+        }
+      );
+
+      gsap.fromTo(
+        btns,
+        { y: 20, opacity: 0 },
+        {
+          duration: 0.8,
+          y: 0,
+          opacity: 1,
+          stagger: 0.1,
+          ease: 'power2.out',
+          delay: 0.3,
+        }
+      );
+    }
+
+    // 2. Animación dinámica de botones GSAP (Overwrite / Dynamic Tweens como en CodePen)
+    const dynamicButtons = document.querySelectorAll('.gsap-dynamic-btn');
+
+    dynamicButtons.forEach((button) => {
+      button.addEventListener('mousemove', (e: Event) => {
+        const mouseEvent = e as MouseEvent;
+        const rect = (button as HTMLElement).getBoundingClientRect();
+        const relX = mouseEvent.clientX - rect.left - rect.width / 2;
+        const relY = mouseEvent.clientY - rect.top - rect.height / 2;
+
+        gsap.to(button, {
+          x: relX * 0.18,
+          y: relY * 0.22,
+          scale: 1.035,
+          duration: 0.3,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      });
+
+      button.addEventListener('mouseleave', () => {
+        gsap.to(button, {
+          x: 0,
+          y: 0,
+          scale: 1,
+          duration: 0.65,
+          ease: 'elastic.out(1.1, 0.4)',
+          overwrite: 'auto',
+        });
+      });
+
+      button.addEventListener('mousedown', () => {
+        gsap.to(button, {
+          scale: 0.96,
+          duration: 0.15,
+          overwrite: 'auto',
+        });
+      });
+    });
+  }
+
+  initHeroAnimations();
+  document.addEventListener('astro:page-load', initHeroAnimations);
+</script>

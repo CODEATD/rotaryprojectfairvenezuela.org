@@ -1,0 +1,220 @@
+---
+// src/components/Carousel3D.astro
+// Recreación fiel de la cinemática 3D cilíndrica y física GSAP de script.js
+---
+
+<div class="carousel relative w-full overflow-visible" id="carousel-container">
+  <div class="carousel__stage">
+    <div class="carousel__ring" id="carousel-ring">
+      <div class="carousel__slide">
+        <img src="/img/item (1).webp" alt="Rotary Venezuela Project" loading="eager" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (2).webp" alt="Comunidad Rotaria" loading="eager" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (10).webp" alt="Impacto Comunitario" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (3).webp" alt="Distrito 4370 y 4380" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (4).webp" alt="Liderazgo Rotario" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (5).webp" alt="Centro Médico Rotario" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (11).webp" alt="Canaima Venezuela" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (6).webp" alt="Isla de Margarita" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (7).webp" alt="Compañerismo y Servicio" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <video src="/video/video.mp4" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (8).webp" alt="Alianzas Internacionales" loading="lazy" />
+      </div>
+      <div class="carousel__slide">
+        <img src="/img/item (9).webp" alt="Caracas Venezuela" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  function setupCarousel3D() {
+    const ring = document.getElementById('carousel-ring');
+    const container = document.getElementById('carousel-container');
+    if (!ring || !container) return;
+
+    const allSlides = ring.querySelectorAll('.carousel__slide') as NodeListOf<HTMLElement>;
+    const slideCount = allSlides.length;
+    if (slideCount === 0) return;
+
+    const anglePerSlide = 360 / slideCount;
+    const isMobile = window.innerWidth < 768;
+    const radius = isMobile ? 480 : 580;
+
+    // 1. Geometría 3D exacta cilíndrica de script.js
+    gsap.set(ring, { rotationY: 180 });
+
+    allSlides.forEach((slide, i) => {
+      gsap.set(slide, {
+        rotateY: i * -anglePerSlide,
+        transformOrigin: `50% 50% ${radius}px`,
+        z: -radius,
+        backfaceVisibility: 'hidden',
+      });
+    });
+
+    // 2. Control de velocidad y rotación con GSAP ticker
+    let speedController = { value: 0 };
+    let speedTween: gsap.core.Tween | null = null;
+    let tickerFn: (() => void) | null = null;
+    let lastTime = Date.now();
+    const rotationDirection = -1;
+    const rotationSpeed = 0.08;
+    const pauseEaseDuration = 0.5;
+
+    function startAutoRotation() {
+      lastTime = Date.now();
+
+      tickerFn = () => {
+        if (speedController.value === 0) return;
+        const now = Date.now();
+        const delta = now - lastTime;
+        lastTime = now;
+
+        const normalizedDelta = delta / 16.67;
+        const rotation = normalizedDelta * speedController.value * rotationDirection;
+
+        gsap.set(ring, {
+          rotationY: `+=${rotation}`,
+        });
+      };
+
+      gsap.ticker.add(tickerFn);
+
+      if (speedTween) speedTween.kill();
+      speedTween = gsap.to(speedController, {
+        value: rotationSpeed,
+        duration: pauseEaseDuration,
+        ease: 'power1.out',
+      });
+    }
+
+    function stopAutoRotation() {
+      if (speedTween) speedTween.kill();
+      speedTween = gsap.to(speedController, {
+        value: 0,
+        duration: pauseEaseDuration,
+        ease: 'power1.in',
+        onComplete: () => {
+          if (tickerFn) {
+            gsap.ticker.remove(tickerFn);
+            tickerFn = null;
+          }
+        },
+      });
+    }
+
+    // 3. Animación de entrada con stagger
+    gsap.fromTo(
+      allSlides,
+      { y: 150, opacity: 0 },
+      {
+        duration: 1.5,
+        y: 0,
+        opacity: 1,
+        stagger: 0.08,
+        ease: 'expo.out',
+        onComplete: () => startAutoRotation(),
+      }
+    );
+
+    // 4. Drag con inercia para mouse y touch
+    let isDragging = false;
+    let dragStartX = 0;
+
+    function onDragStart(e: MouseEvent | TouchEvent) {
+      isDragging = true;
+      ring?.classList.add('is-dragging');
+      dragStartX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+      stopAutoRotation();
+
+      window.addEventListener('mousemove', onDrag);
+      window.addEventListener('touchmove', onDrag, { passive: true });
+      window.addEventListener('mouseup', onDragEnd);
+      window.addEventListener('touchend', onDragEnd);
+    }
+
+    function onDrag(e: MouseEvent | TouchEvent) {
+      if (!isDragging) return;
+      const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+      const deltaX = clientX - dragStartX;
+
+      gsap.to(ring, {
+        rotationY: `-=${deltaX * 0.3}`,
+        duration: 0.3,
+        ease: 'power2.out',
+        overwrite: true,
+      });
+
+      dragStartX = clientX;
+    }
+
+    function onDragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      ring?.classList.remove('is-dragging');
+
+      window.removeEventListener('mousemove', onDrag);
+      window.removeEventListener('touchmove', onDrag);
+      window.removeEventListener('mouseup', onDragEnd);
+      window.removeEventListener('touchend', onDragEnd);
+
+      startAutoRotation();
+    }
+
+    container.addEventListener('mousedown', onDragStart);
+    container.addEventListener('touchstart', onDragStart, { passive: true });
+
+    // 5. Pausa al pasar el cursor sobre el carrusel
+    container.addEventListener('mouseenter', () => {
+      if (!isDragging) stopAutoRotation();
+    });
+
+    container.addEventListener('mouseleave', () => {
+      if (!isDragging) startAutoRotation();
+    });
+
+    // 6. Efecto de enfoque en slides individuales
+    allSlides.forEach((slide) => {
+      slide.addEventListener('mouseenter', () => {
+        gsap.to(allSlides, {
+          opacity: (_j, target) => (target === slide ? 1 : 0.45),
+          duration: 0.35,
+          ease: 'power3.out',
+        });
+      });
+
+      slide.addEventListener('mouseleave', () => {
+        gsap.to(allSlides, {
+          opacity: 1,
+          duration: 0.35,
+          ease: 'power2.inOut',
+        });
+      });
+    });
+  }
+
+  setupCarousel3D();
+  document.addEventListener('astro:page-load', setupCarousel3D);
+</script>

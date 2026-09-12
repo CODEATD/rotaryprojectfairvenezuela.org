@@ -1,0 +1,47 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import KeyDates from '../components/KeyDates.astro';
+import MargaritaSection from '../components/MargaritaSection.astro';
+import WhatToExpect from '../components/WhatToExpect.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import MagicalDestinations from '../components/MagicalDestinations.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<MainLayout>
+  <!-- Header with language switcher EN | ES -->
+  <Header />
+
+  <main>
+    <!-- Hero with 3D Panoramic Curved Carousel -->
+    <Hero />
+
+    <!-- Impact & Timeline Metric Bar -->
+    <KeyDates />
+
+    <!-- Host Destination: Isla de Margarita -->
+    <MargaritaSection />
+
+    <!-- What to Expect from the Fair -->
+    <WhatToExpect />
+
+    <!-- Signature Host Project: Margarita Rotary Medical Center -->
+    <FeaturedProject />
+
+    <!-- Pre & Post Fair Magical Tours (Canaima, Los Roques, Caracas) -->
+    <MagicalDestinations />
+
+    <!-- Frequently Asked Questions -->
+    <FaqSection />
+
+    <!-- Priority Newsletter Subscription -->
+    <Newsletter />
+  </main>
+
+  <!-- Institutional Rotary Footer -->
+  <Footer />
+</MainLayout>
