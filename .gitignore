@@ -5,10 +5,15 @@ node_modules/
 .astro/
 dist/
 
-# Legacy / archive files
+# Archives & backup files
 *.rar
 *.zip
 *.tar.gz
+
+# Pre-Astro legacy files (migrated to src/)
+index.html
+script.js
+styles.css
 
 # Environment & Logs
 .env
