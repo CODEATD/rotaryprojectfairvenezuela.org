@@ -101,8 +101,81 @@ const {
         });
       }
 
-      // Animación Dinámica de Botones con GSAP (Overwrite / Dynamic Tweens)
+      // Animación Dinámica de Botones y Bloques con GSAP
       import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      function initScrollReveals() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        // Revelado sutil de encabezados de sección
+        const headers = document.querySelectorAll('.section-reveal-header');
+        headers.forEach((header) => {
+          gsap.fromTo(
+            header,
+            { opacity: 0, y: 22 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.75,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: header,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        // Revelado escalonado para grupos de tarjetas
+        const cardGroups = document.querySelectorAll('.section-reveal-cards');
+        cardGroups.forEach((group) => {
+          const cards = group.querySelectorAll('.section-reveal-card');
+          if (cards.length > 0) {
+            gsap.fromTo(
+              cards,
+              { opacity: 0, y: 26 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.65,
+                stagger: 0.08,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: group,
+                  start: 'top 86%',
+                  once: true,
+                },
+              }
+            );
+          }
+        });
+
+        // Tarjetas individuales independientes
+        const standaloneCards = document.querySelectorAll('.section-reveal-card:not(.section-reveal-cards .section-reveal-card)');
+        standaloneCards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        });
+      }
 
       function initDynamicButtonTweens() {
         const buttons = document.querySelectorAll('.gsap-dynamic-btn');
@@ -147,9 +220,12 @@ const {
 
       initLanguageSwitcher();
       initDynamicButtonTweens();
+      initScrollReveals();
+
       document.addEventListener('astro:page-load', () => {
         initLanguageSwitcher();
         initDynamicButtonTweens();
+        initScrollReveals();
       });
     </script>
   </body>

@@ -7,8 +7,8 @@ const { en, es } = translations;
 <section id="experience" class="py-20 sm:py-28 bg-[#f8fafc] border-y border-gray-100 relative">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
-    <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto mb-16">
+    <!-- Section Header con ScrollTrigger -->
+    <div class="section-reveal-header text-center max-w-3xl mx-auto mb-16">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00205b]/10 text-[#00205b] text-xs font-bold uppercase tracking-wider mb-3">
         <span class="lang-en">{en.whatToExpect.badge}</span>
         <span class="lang-es">{es.whatToExpect.badge}</span>
@@ -23,8 +23,8 @@ const { en, es } = translations;
       </p>
     </div>
 
-    <!-- 4 Value Pillars (Cards) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- 4 Value Pillars (Cards con Stagger) -->
+    <div class="section-reveal-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       
       <!-- Card 1: Hospitality -->
       <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">

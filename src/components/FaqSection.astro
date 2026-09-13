@@ -8,7 +8,7 @@ const { en, es } = translations;
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto mb-16">
+    <div class="text-center max-w-3xl mx-auto mb-16 section-reveal-header">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#019fcb]/10 text-[#019fcb] text-xs font-bold uppercase tracking-wider mb-3">
         <span class="lang-en">{en.faq.badge}</span>
         <span class="lang-es">{es.faq.badge}</span>
@@ -24,9 +24,9 @@ const { en, es } = translations;
     </div>
 
     <!-- Accordion Items -->
-    <div class="space-y-4">
+    <div class="space-y-4 section-reveal-cards">
       {en.faq.items.map((item, index) => (
-        <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden transition-colors duration-200 hover:border-[#019fcb]/40">
+        <div class="faq-item section-reveal-card border border-gray-200 rounded-2xl overflow-hidden transition-colors duration-200 hover:border-[#019fcb]/40">
           <button
             type="button"
             class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-gray-900 focus:outline-none cursor-pointer"
