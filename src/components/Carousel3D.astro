@@ -159,19 +159,42 @@ import item9 from '../assets/img/item (9).webp';
     if (slideCount === 0) return;
 
     const anglePerSlide = 360 / slideCount;
-    const isMobile = window.innerWidth < 768;
-    const radius = isMobile ? 480 : 580;
 
-    // 1. Geometría 3D exacta cilíndrica de script.js
-    gsap.set(ring, { rotationY: 180 });
+    function getRadius() {
+      const width = window.innerWidth;
+      if (width < 480) {
+        return 470;
+      } else if (width < 768) {
+        return 510;
+      } else {
+        return 580;
+      }
+    }
 
-    allSlides.forEach((slide, i) => {
-      gsap.set(slide, {
-        rotateY: i * -anglePerSlide,
-        transformOrigin: `50% 50% ${radius}px`,
-        z: -radius,
-        backfaceVisibility: 'hidden',
+    let radius = getRadius();
+
+    function applyGeometry() {
+      radius = getRadius();
+      allSlides.forEach((slide, i) => {
+        gsap.set(slide, {
+          rotateY: i * -anglePerSlide,
+          transformOrigin: `50% 50% ${radius}px`,
+          z: -radius,
+          backfaceVisibility: 'hidden',
+        });
       });
+    }
+
+    // 1. Geometría 3D cilíndrica adaptativa
+    gsap.set(ring, { rotationY: 180 });
+    applyGeometry();
+
+    let resizeTimer: number;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        applyGeometry();
+      }, 150);
     });
 
     // 2. Control de velocidad y rotación con GSAP ticker

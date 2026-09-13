@@ -121,9 +121,27 @@ body {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --slide-width: 210px;
+    --slide-height: 280px;
+    --slide-radius: 16px;
+    --carousel-height: 350px;
+    --carousel-perspective: 540px;
+  }
+
   .hero-wrapper::before,
   .hero-wrapper::after {
-    width: 15%;
+    width: 8%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --slide-width: 185px;
+    --slide-height: 247px;
+    --slide-radius: 14px;
+    --carousel-height: 310px;
+    --carousel-perspective: 480px;
   }
 }
 
@@ -132,9 +150,9 @@ body {
   position: relative;
   z-index: 20;
   text-align: center;
-  padding-inline: 1.5rem;
-  margin-top: 7rem;
-  margin-bottom: 0.75rem;
+  padding-inline: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 /* ============================================
@@ -202,21 +220,11 @@ body {
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
-  .carousel {
-    height: var(--carousel-height-mobile);
-  }
-  .carousel__stage {
-    perspective: 450px;
-  }
-}
-
 /* ============================================
    DYNAMIC TWEEN BUTTONS (GSAP & HOVER)
    ============================================ */
 .gsap-dynamic-btn {
   position: relative;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -226,4 +234,10 @@ body {
 
 .gsap-dynamic-btn:active {
   transform: scale(0.97);
+}
+
+@media (max-width: 1023px) {
+  .header-cta-btn {
+    display: none !important;
+  }
 }

@@ -5,22 +5,22 @@ import Carousel3D from './Carousel3D.astro';
 const { en, es } = translations;
 ---
 
-<section id="hero" class="hero-wrapper pt-28 sm:pt-36 pb-6 select-none">
+<section id="hero" class="hero-wrapper pt-24 sm:pt-36 pb-8 select-none">
   
   <!-- Hero Content (Limpio, fiel al original de index.html) -->
   <div class="hero-content max-w-4xl mx-auto px-4">
     
     <!-- Título Principal -->
-    <h1 class="hero__title text-3xl sm:text-5xl lg:text-6xl font-normal text-[#1a1a1a] tracking-tight leading-[1.15] mb-2">
+    <h1 class="hero__title text-2xl sm:text-4xl lg:text-5xl font-normal text-[#1a1a1a] tracking-tight leading-[1.2] mb-2">
       <span class="block font-medium">VENEZUELA 1ST PROJECT FAIR</span>
-      <span class="block text-xl sm:text-2xl lg:text-3xl text-[#555555] font-light mt-1">
+      <span class="block text-base sm:text-2xl lg:text-3xl text-[#555555] font-light mt-1">
         (Districts 4370 and 4380)
       </span>
     </h1>
 
     <!-- Subtítulo / Save The Date -->
-    <p class="hero__subtitle text-sm sm:text-base text-[#555555] leading-relaxed mt-4 mb-6">
-      <strong class="text-[#1a1a1a] tracking-widest text-xs uppercase block mb-0.5">
+    <p class="hero__subtitle text-xs sm:text-base text-[#555555] leading-relaxed mt-3 mb-6">
+      <strong class="text-[#1a1a1a] tracking-widest text-[0.7rem] sm:text-xs uppercase block mb-1">
         <span class="lang-en">SAVE THE DATE</span>
         <span class="lang-es">RESERVA LA FECHA</span>
       </strong>
@@ -31,12 +31,12 @@ const { en, es } = translations;
     </p>
 
     <!-- CTAs con animaciones dinámicas GSAP Overwrite -->
-    <div class="flex flex-wrap items-center justify-center gap-3.5 mb-2">
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-2">
       
       <!-- Botón Primario: Newsletter -->
       <a
         href="#newsletter"
-        class="gsap-dynamic-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#019fcb] text-white text-sm font-semibold tracking-wide shadow-sm hover:shadow-lg transition-all"
+        class="gsap-dynamic-btn inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#019fcb] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm hover:shadow-lg transition-all"
         style="box-shadow: 0 4px 16px rgba(1, 159, 203, 0.35);"
       >
         <span class="lang-en">{en.hero.ctaPrimary}</span>
@@ -49,7 +49,7 @@ const { en, es } = translations;
       <!-- Botón Secundario: Descubrir Margarita -->
       <a
         href="#venue"
-        class="gsap-dynamic-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1a1a1a] text-sm font-medium border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all shadow-sm"
+        class="gsap-dynamic-btn inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white text-[#1a1a1a] text-xs sm:text-sm font-medium border border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all shadow-sm"
       >
         <span class="lang-en">{en.hero.ctaSecondary}</span>
         <span class="lang-es">{es.hero.ctaSecondary}</span>
@@ -59,8 +59,8 @@ const { en, es } = translations;
 
   </div>
 
-  <!-- 3D Panoramic Curved Carousel (Geometría Cilíndrica Exacta) -->
-  <div class="w-full mt-1">
+  <!-- 3D Panoramic Curved Carousel (Geometría Cilíndrica con espacio de respiración) -->
+  <div class="w-full mt-6 sm:mt-10">
     <Carousel3D />
   </div>
 
