@@ -1,5 +1,9 @@
 ---
 import { translations } from '../data/i18n';
+import { Image } from 'astro:assets';
+import item11 from '../assets/img/item (11).webp';
+import item2 from '../assets/img/item (2).webp';
+import item9 from '../assets/img/item (9).webp';
 
 const { en, es } = translations;
 ---
@@ -7,15 +11,15 @@ const { en, es } = translations;
 <section id="tours" class="py-20 sm:py-28 bg-[#f8fafc] relative border-t border-gray-100">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
-    <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f7a81b]/10 text-[#c8820a] text-xs font-bold uppercase tracking-wider mb-3">
+    <!-- Section Header con ScrollTrigger -->
+    <div class="section-reveal-header text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f7a81b]/15 text-[#b1460c] text-xs font-bold uppercase tracking-wider mb-3">
         <span class="lang-en">{en.tours.badge}</span>
         <span class="lang-es">{es.tours.badge}</span>
       </div>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-4">
         <span class="lang-en">Venezuela's <strong class="font-semibold text-[#019fcb]">Magical Places</strong></span>
-        <span class="lang-es">Lugares <strong class="font-semibold text-[#019fcb]">Mágicos de Venezuela</strong></span>
+        <span class="lang-es">Destinos <strong class="font-semibold text-[#019fcb]">Mágicos de Venezuela</strong></span>
       </h2>
       <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-4">
         <span class="lang-en">{en.tours.subtitle}</span>
@@ -28,16 +32,20 @@ const { en, es } = translations;
       </div>
     </div>
 
-    <!-- 3 Magical Destination Cards -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- 3 Magical Destination Cards con Stagger Reveal y <Image /> -->
+    <div class="section-reveal-grid grid grid-cols-1 lg:grid-cols-3 gap-8">
       
       <!-- Canaima -->
-      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-2xl transition-all duration-500 flex flex-col group">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-xl transition-all duration-300 flex flex-col group">
         <div class="relative h-64 overflow-hidden">
-          <img
-            src="/img/item (11).webp"
+          <Image
+            src={item11}
+            width={600}
+            height={400}
+            format="webp"
+            quality={85}
             alt="Canaima National Park and Angel Falls Venezuela"
-            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
           <div class="absolute top-4 left-4">
@@ -87,12 +95,16 @@ const { en, es } = translations;
       </div>
 
       <!-- Los Roques -->
-      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-2xl transition-all duration-500 flex flex-col group">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-xl transition-all duration-300 flex flex-col group">
         <div class="relative h-64 overflow-hidden">
-          <img
-            src="/img/item (2).webp"
+          <Image
+            src={item2}
+            width={600}
+            height={400}
+            format="webp"
+            quality={85}
             alt="Los Roques Archipelago Caribbean Venezuela"
-            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
           <div class="absolute top-4 left-4">
@@ -142,12 +154,16 @@ const { en, es } = translations;
       </div>
 
       <!-- Caracas -->
-      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-2xl transition-all duration-500 flex flex-col group">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200/80 hover:border-[#019fcb] hover:shadow-xl transition-all duration-300 flex flex-col group">
         <div class="relative h-64 overflow-hidden">
-          <img
-            src="/img/item (9).webp"
+          <Image
+            src={item9}
+            width={600}
+            height={400}
+            format="webp"
+            quality={85}
             alt="Caracas Capital City and El Avila Venezuela"
-            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
           <div class="absolute top-4 left-4">

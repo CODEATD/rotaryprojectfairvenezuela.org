@@ -1,46 +1,146 @@
 ---
 // src/components/Carousel3D.astro
-// Recreación fiel de la cinemática 3D cilíndrica y física GSAP de script.js
+// Procesado optimizado con astro:assets (<Image />) y cinemática 3D de script.js
+import { Image } from 'astro:assets';
+import item1 from '../assets/img/item (1).webp';
+import item2 from '../assets/img/item (2).webp';
+import item10 from '../assets/img/item (10).webp';
+import item3 from '../assets/img/item (3).webp';
+import item4 from '../assets/img/item (4).webp';
+import item5 from '../assets/img/item (5).webp';
+import item11 from '../assets/img/item (11).webp';
+import item6 from '../assets/img/item (6).webp';
+import item7 from '../assets/img/item (7).webp';
+import item8 from '../assets/img/item (8).webp';
+import item9 from '../assets/img/item (9).webp';
 ---
 
 <div class="carousel relative w-full overflow-visible" id="carousel-container">
   <div class="carousel__stage">
     <div class="carousel__ring" id="carousel-ring">
       <div class="carousel__slide">
-        <img src="/img/item (1).webp" alt="Rotary Venezuela Project" loading="eager" />
+        <Image
+          src={item1}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Rotary Venezuela Project"
+          loading="eager"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (2).webp" alt="Comunidad Rotaria" loading="eager" />
+        <Image
+          src={item2}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Comunidad Rotaria"
+          loading="eager"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (10).webp" alt="Impacto Comunitario" loading="lazy" />
+        <Image
+          src={item10}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Impacto Comunitario"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (3).webp" alt="Distrito 4370 y 4380" loading="lazy" />
+        <Image
+          src={item3}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Distrito 4370 y 4380"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (4).webp" alt="Liderazgo Rotario" loading="lazy" />
+        <Image
+          src={item4}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Liderazgo Rotario"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (5).webp" alt="Centro Médico Rotario" loading="lazy" />
+        <Image
+          src={item5}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Centro Médico Rotario"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (11).webp" alt="Canaima Venezuela" loading="lazy" />
+        <Image
+          src={item11}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Canaima Venezuela"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (6).webp" alt="Isla de Margarita" loading="lazy" />
+        <Image
+          src={item6}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Isla de Margarita"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (7).webp" alt="Compañerismo y Servicio" loading="lazy" />
+        <Image
+          src={item7}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Compañerismo y Servicio"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
         <video src="/video/video.mp4" autoplay muted loop playsinline preload="auto"></video>
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (8).webp" alt="Alianzas Internacionales" loading="lazy" />
+        <Image
+          src={item8}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Alianzas Internacionales"
+          loading="lazy"
+        />
       </div>
       <div class="carousel__slide">
-        <img src="/img/item (9).webp" alt="Caracas Venezuela" loading="lazy" />
+        <Image
+          src={item9}
+          width={560}
+          height={746}
+          format="webp"
+          quality={85}
+          alt="Caracas Venezuela"
+          loading="lazy"
+        />
       </div>
     </div>
   </div>
