@@ -46,6 +46,7 @@
   --slide-height: 373px;
   --slide-radius: 20px;
   --carousel-perspective: 600px;
+  --radius: 580px;
 }
 
 /* Propiedad para borde neón giratorio original */
@@ -127,6 +128,7 @@ body {
     --slide-radius: 16px;
     --carousel-height: 350px;
     --carousel-perspective: 540px;
+    --radius: 510px;
   }
 
   .hero-wrapper::before,
@@ -142,6 +144,7 @@ body {
     --slide-radius: 14px;
     --carousel-height: 310px;
     --carousel-perspective: 480px;
+    --radius: 470px;
   }
 }
 
@@ -189,6 +192,13 @@ body {
   will-change: transform;
   pointer-events: auto;
   cursor: grab;
+  transform: rotateY(180deg);
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.carousel__ring.is-ready {
+  opacity: 1;
 }
 
 .carousel__ring.is-dragging {
@@ -208,6 +218,8 @@ body {
   border-radius: var(--slide-radius);
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  transform-origin: 50% 50% var(--radius, 580px);
+  transform: rotateY(calc(var(--i, 0) * -30deg)) translateZ(calc(-1 * var(--radius, 580px)));
   transition: opacity 0.4s ease;
 }
 
@@ -218,6 +230,7 @@ body {
   object-fit: cover;
   border-radius: var(--slide-radius);
   pointer-events: none;
+  display: block;
 }
 
 /* ============================================

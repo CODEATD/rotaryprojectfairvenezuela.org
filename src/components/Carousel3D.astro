@@ -1,6 +1,6 @@
 ---
 // src/components/Carousel3D.astro
-// Procesado optimizado con astro:assets (<Image />) y cinemática 3D de script.js
+// Cinemática 3D cilíndrica con geometría precalculada en CSS y aceleración por GSAP
 import { Image } from 'astro:assets';
 import item1 from '../assets/img/item (1).webp';
 import item2 from '../assets/img/item (2).webp';
@@ -13,135 +13,52 @@ import item6 from '../assets/img/item (6).webp';
 import item7 from '../assets/img/item (7).webp';
 import item8 from '../assets/img/item (8).webp';
 import item9 from '../assets/img/item (9).webp';
+
+const slides = [
+  { type: 'image', src: item1, alt: 'Rotary Venezuela Project', eager: true },
+  { type: 'image', src: item2, alt: 'Comunidad Rotaria', eager: true },
+  { type: 'image', src: item10, alt: 'Impacto Comunitario', eager: false },
+  { type: 'image', src: item3, alt: 'Distrito 4370 y 4380', eager: false },
+  { type: 'image', src: item4, alt: 'Liderazgo Rotario', eager: false },
+  { type: 'image', src: item5, alt: 'Centro Médico Rotario', eager: false },
+  { type: 'image', src: item11, alt: 'Canaima Venezuela', eager: false },
+  { type: 'image', src: item6, alt: 'Isla de Margarita', eager: false },
+  { type: 'image', src: item7, alt: 'Compañerismo y Servicio', eager: false },
+  { type: 'video', src: '/video/video.mp4', alt: 'Video de Servicio Rotario' },
+  { type: 'image', src: item8, alt: 'Alianzas Internacionales', eager: false },
+  { type: 'image', src: item9, alt: 'Caracas Venezuela', eager: false },
+];
 ---
 
 <div class="carousel relative w-full overflow-visible" id="carousel-container">
   <div class="carousel__stage">
     <div class="carousel__ring" id="carousel-ring">
-      <div class="carousel__slide">
-        <Image
-          src={item1}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Rotary Venezuela Project"
-          loading="eager"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item2}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Comunidad Rotaria"
-          loading="eager"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item10}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Impacto Comunitario"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item3}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Distrito 4370 y 4380"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item4}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Liderazgo Rotario"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item5}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Centro Médico Rotario"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item11}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Canaima Venezuela"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item6}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Isla de Margarita"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item7}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Compañerismo y Servicio"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <video src="/video/video.mp4" autoplay muted loop playsinline preload="auto"></video>
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item8}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Alianzas Internacionales"
-          loading="lazy"
-        />
-      </div>
-      <div class="carousel__slide">
-        <Image
-          src={item9}
-          width={560}
-          height={746}
-          format="webp"
-          quality={85}
-          alt="Caracas Venezuela"
-          loading="lazy"
-        />
-      </div>
+      {slides.map((slide, index) => (
+        <div class="carousel__slide" style={`--i: ${index};`}>
+          {slide.type === 'video' ? (
+            <video
+              src={slide.src}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              class="w-full h-full object-cover block"
+            ></video>
+          ) : (
+            <Image
+              src={slide.src}
+              width={560}
+              height={746}
+              format="webp"
+              quality={85}
+              alt={slide.alt}
+              loading={slide.eager ? 'eager' : 'lazy'}
+              class="w-full h-full object-cover block"
+            />
+          )}
+        </div>
+      ))}
     </div>
   </div>
 </div>
@@ -153,6 +70,10 @@ import item9 from '../assets/img/item (9).webp';
     const ring = document.getElementById('carousel-ring');
     const container = document.getElementById('carousel-container');
     if (!ring || !container) return;
+
+    // Evitar reinicializaciones duplicadas
+    if (ring.dataset.carouselReady === 'true') return;
+    ring.dataset.carouselReady = 'true';
 
     const allSlides = ring.querySelectorAll('.carousel__slide') as NodeListOf<HTMLElement>;
     const slideCount = allSlides.length;
@@ -185,7 +106,7 @@ import item9 from '../assets/img/item (9).webp';
       });
     }
 
-    // 1. Geometría 3D cilíndrica adaptativa
+    // 1. Geometría 3D cilíndrica adaptativa inmediata
     gsap.set(ring, { rotationY: 180 });
     applyGeometry();
 
@@ -248,16 +169,16 @@ import item9 from '../assets/img/item (9).webp';
       });
     }
 
-    // 3. Animación de entrada con stagger
+    // 3. Revelado suave del cilindro sin corromper la matriz 3D
+    ring.classList.add('is-ready');
     gsap.fromTo(
-      allSlides,
-      { y: 150, opacity: 0 },
+      ring,
+      { opacity: 0, scale: 0.96 },
       {
-        duration: 1.5,
-        y: 0,
         opacity: 1,
-        stagger: 0.08,
-        ease: 'expo.out',
+        scale: 1,
+        duration: 0.8,
+        ease: 'power2.out',
         onComplete: () => startAutoRotation(),
       }
     );
@@ -338,6 +259,11 @@ import item9 from '../assets/img/item (9).webp';
     });
   }
 
-  setupCarousel3D();
+  // Inicialización limpia
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupCarousel3D);
+  } else {
+    setupCarousel3D();
+  }
   document.addEventListener('astro:page-load', setupCarousel3D);
 </script>
