@@ -153,9 +153,9 @@ body {
   position: relative;
   z-index: 20;
   text-align: center;
-  padding-inline: 1rem;
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
+  padding-inline: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
 }
 
 /* ============================================
@@ -194,7 +194,7 @@ body {
   cursor: grab;
   transform: rotateY(180deg);
   opacity: 0;
-  transition: opacity 0.4s ease-out;
+  transition: opacity 0.35s ease-out;
 }
 
 .carousel__ring.is-ready {
@@ -218,8 +218,6 @@ body {
   border-radius: var(--slide-radius);
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
-  transform-origin: 50% 50% var(--radius, 580px);
-  transform: rotateY(calc(var(--i, 0) * -30deg)) translateZ(calc(-1 * var(--radius, 580px)));
   transition: opacity 0.4s ease;
 }
 

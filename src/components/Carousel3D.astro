@@ -171,17 +171,7 @@ const slides = [
 
     // 3. Revelado suave del cilindro sin corromper la matriz 3D
     ring.classList.add('is-ready');
-    gsap.fromTo(
-      ring,
-      { opacity: 0, scale: 0.96 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.8,
-        ease: 'power2.out',
-        onComplete: () => startAutoRotation(),
-      }
-    );
+    startAutoRotation();
 
     // 4. Drag con inercia para mouse y touch
     let isDragging = false;
