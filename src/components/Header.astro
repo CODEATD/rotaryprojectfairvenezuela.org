@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { translations } from '../data/i18n';
+import headerLogo from '../assets/img/Rotary Logo_ES21_DynamicSize_FontUpdate 1.png';
 
 const { en, es } = translations;
 ---
@@ -7,12 +9,16 @@ const { en, es } = translations;
 <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-black/5 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     
-    <!-- Logo Institucional -->
+    <!-- Logo Institucional Oficial (Distritos 4370 - 4380) -->
     <a href="#hero" class="flex items-center gap-3 group focus:outline-none" aria-label="Rotary Venezuela Project Fair">
-      <img
-        src="/img/logo.webp"
-        alt="Rotary International Distrito 4370 & 4380"
+      <Image
+        src={headerLogo}
+        alt="Rotary International Distritos 4370 - 4380"
+        height={54}
+        format="webp"
+        quality={95}
         class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        loading="eager"
       />
     </a>
 
