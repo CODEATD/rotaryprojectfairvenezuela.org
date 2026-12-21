@@ -1,0 +1,181 @@
+---
+import { EXTERNAL_LINKS } from '../data/links';
+
+const packages = [
+  {
+    id: 'single',
+    featured: false,
+    kickerEn: '1 Guest',
+    kickerEs: '1 Persona',
+    titleEn: 'Single Room',
+    titleEs: 'Habitación Sencilla',
+    price: '$1,009',
+    descEn: 'Private Deluxe room at Sunsol Unik with full Fair access.',
+    descEs: 'Habitación Deluxe privada con acceso total a la Feria.',
+  },
+  {
+    id: 'double',
+    featured: true,
+    kickerEn: '2 Guests · Most Popular',
+    kickerEs: '2 Personas · Recomendada',
+    titleEn: 'Double Room',
+    titleEs: 'Habitación Doble',
+    price: '$770',
+    descEn: 'Shared Deluxe room for couples or fellow Rotarians.',
+    descEs: 'Habitación Deluxe compartida para parejas o rotarios.',
+  },
+  {
+    id: 'triple',
+    featured: false,
+    kickerEn: '3 Guests',
+    kickerEs: '3 Personas',
+    titleEn: 'Triple Room',
+    titleEs: 'Habitación Triple',
+    price: '$712',
+    descEn: 'Shared Deluxe room tailored for club delegations.',
+    descEs: 'Habitación compartida ideal para delegaciones de club.',
+  },
+];
+
+const inclusions = [
+  { en: 'Airport – Hotel – Airport transfers', es: 'Traslados Aeropuerto – Hotel – Aeropuerto' },
+  { en: '3 nights at Sunsol Unik (breakfast incl.)', es: '3 noches en Sunsol Unik con desayuno' },
+  { en: '2 official dinners & 2 lunches', es: '2 cenas oficiales y 2 almuerzos' },
+  { en: 'Project Fair Exhibition access', es: 'Participación en Exhibición de Proyectos' },
+  { en: 'Full-Day Margarita Island Tour', es: 'Paseo Turístico Full Day en Margarita' },
+  { en: 'Flight & Pre/Post Tour assistance', es: 'Asistencia de vuelos y Tours Pre/Post' },
+];
+---
+
+<section id="register" class="py-16 sm:py-24 bg-[#121d30] text-white relative overflow-hidden">
+
+  <!-- Subtle atmospheric depth -->
+  <div class="absolute -top-40 right-0 w-96 h-96 rounded-full bg-[#019fcb]/10 blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- Section Header (sobrio y directo) -->
+    <div class="section-reveal-header text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#019fcb] mb-2">
+        <span class="lang-en">International Visitors · March 4–7, 2027</span>
+        <span class="lang-es">Visitantes Internacionales · 4 al 7 de Marzo 2027</span>
+      </p>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight leading-tight mb-3">
+        <span class="lang-en">All-Inclusive <strong class="font-medium text-white">Registration</strong></span>
+        <span class="lang-es">Registro <strong class="font-medium text-white">Todo Incluido</strong></span>
+      </h2>
+
+      <p class="text-sm sm:text-base text-slate-400">
+        <span class="lang-en">Rates per person in USD at Sunsol Unik Luxury Hotel.</span>
+        <span class="lang-es">Tarifas por persona en USD en Sunsol Unik Luxury Hotel.</span>
+      </p>
+    </div>
+
+    <!-- Cohesive Dark Editorial Pricing Cards -->
+    <div class="section-reveal-cards grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 mb-10">
+      {packages.map((pkg) => (
+        <div
+          class={`section-reveal-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+            pkg.featured
+              ? 'bg-[#1a2942] border border-[#019fcb]/60 shadow-[0_20px_50px_rgba(0,0,0,0.35)] md:-translate-y-1'
+              : 'bg-white/[0.04] border border-white/10 hover:border-white/25'
+          }`}
+        >
+          <div>
+            <p class={`text-[0.7rem] font-semibold uppercase tracking-[0.16em] mb-3 ${pkg.featured ? 'text-[#019fcb]' : 'text-slate-400'}`}>
+              <span class="lang-en">{pkg.kickerEn}</span>
+              <span class="lang-es">{pkg.kickerEs}</span>
+            </p>
+
+            <h3 class="text-xl font-semibold text-white mb-4">
+              <span class="lang-en">{pkg.titleEn}</span>
+              <span class="lang-es">{pkg.titleEs}</span>
+            </h3>
+
+            <div class="flex items-baseline gap-2 mb-4">
+              <span class="text-4xl font-bold tracking-tight text-white">{pkg.price}</span>
+              <span class="text-xs text-slate-400 font-medium">
+                <span class="lang-en">USD / person</span>
+                <span class="lang-es">USD / persona</span>
+              </span>
+            </div>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              <span class="lang-en">{pkg.descEn}</span>
+              <span class="lang-es">{pkg.descEs}</span>
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Compact Inclusions & 3-Step Flow -->
+    <div class="section-reveal-card bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-8 mb-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Included (7 cols) -->
+        <div class="lg:col-span-7">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-slate-300 mb-4">
+            <span class="lang-en">Included in Every Package</span>
+            <span class="lang-es">Incluido en Todos los Paquetes</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-300">
+            {inclusions.map((item) => (
+              <div class="flex items-center gap-2.5">
+                <i class="ri-check-line text-[#019fcb] text-base shrink-0" aria-hidden="true"></i>
+                <span class="lang-en">{item.en}</span>
+                <span class="lang-es">{item.es}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 3-Step Flow (5 cols) -->
+        <div class="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-8">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-slate-300 mb-4">
+            <span class="lang-en">How It Works</span>
+            <span class="lang-es">Proceso de Registro</span>
+          </h3>
+          <ol class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-white/10 text-white text-xs font-semibold flex items-center justify-center shrink-0">1</span>
+              <span class="lang-en">Complete the English online form.</span>
+              <span class="lang-es">Completa el formulario internacional en línea.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-white/10 text-white text-xs font-semibold flex items-center justify-center shrink-0">2</span>
+              <span class="lang-en">Receive Visa / MasterCard payment instructions by email.</span>
+              <span class="lang-es">Recibe instrucciones de pago (Visa / MasterCard) por correo.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-white/10 text-white text-xs font-semibold flex items-center justify-center shrink-0">3</span>
+              <span class="lang-en">Confirm flights &amp; optional Pre/Post tours.</span>
+              <span class="lang-es">Confirma tus vuelos y tours opcionales Pre/Post.</span>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Single Clean Primary CTA -->
+    <div class="text-center space-y-3">
+      <a
+        href={EXTERNAL_LINKS.internationalForm}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gsap-dynamic-btn inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#019fcb] hover:bg-[#0188ae] text-white font-semibold text-sm tracking-wide shadow-lg transition-colors"
+      >
+        <span class="lang-en">Open International Registration Form</span>
+        <span class="lang-es">Abrir Formulario de Inscripción Internacional</span>
+        <i class="ri-external-link-line text-base" aria-hidden="true"></i>
+      </a>
+      <p class="text-xs text-slate-400">
+        <span class="lang-en">Visa &amp; MasterCard accepted · Official Form in English · “Service Above Self”</span>
+        <span class="lang-es">Pagos Visa y MasterCard · Formulario oficial en inglés · “Dar de sí antes de pensar en sí”</span>
+      </p>
+    </div>
+
+  </div>
+</section>
