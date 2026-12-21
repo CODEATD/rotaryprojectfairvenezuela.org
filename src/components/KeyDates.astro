@@ -4,76 +4,68 @@ import { translations } from '../data/i18n';
 const { en, es } = translations;
 ---
 
-<section class="relative z-20 -mt-6 sm:-mt-10 max-w-6xl mx-auto px-4 sm:px-6">
-  <div class="section-reveal-grid bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100">
-    
+<section class="relative z-20 -mt-6 sm:-mt-10 max-w-5xl mx-auto px-4 sm:px-6">
+  <div class="section-reveal-grid bg-white rounded-2xl shadow-lg border border-slate-100 p-5 sm:p-7 grid grid-cols-2 md:grid-cols-4 gap-5 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
+
     <!-- Stat 1: Distritos -->
-    <div class="pt-4 md:pt-0 px-3">
-      <div class="inline-flex p-3 rounded-full bg-[#00205b]/5 text-[#00205b] mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-        </svg>
+    <div class="pt-3 md:pt-0 px-3">
+      <div class="inline-flex w-10 h-10 items-center justify-center rounded-full bg-slate-100 text-[#00205b] mb-2.5">
+        <i class="ri-community-line text-lg" aria-hidden="true"></i>
       </div>
-      <div class="text-2xl sm:text-3xl font-bold text-[#00205b]">
+      <div class="text-xl sm:text-2xl font-bold text-[#1a1a1a] tracking-tight">
         <span class="lang-en">{en.metrics.districtsCount}</span>
         <span class="lang-es">{es.metrics.districtsCount}</span>
       </div>
-      <div class="text-xs sm:text-sm text-gray-500 mt-1 font-medium">
+      <div class="text-xs text-slate-500 mt-1 font-medium">
         <span class="lang-en">{en.metrics.districtsLabel}</span>
         <span class="lang-es">{es.metrics.districtsLabel}</span>
       </div>
     </div>
 
-    <!-- Stat 2: Lanzamiento de Catálogo y Registro -->
-    <div class="pt-4 md:pt-0 px-3">
-      <div class="inline-flex p-3 rounded-full bg-[#019fcb]/10 text-[#019fcb] mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-        </svg>
+    <!-- Stat 2: Registro Internacional -->
+    <a href="#register" class="pt-3 md:pt-0 px-3 group block">
+      <div class="inline-flex w-10 h-10 items-center justify-center rounded-full bg-slate-100 text-[#00205b] group-hover:bg-[#00205b] group-hover:text-white transition-colors mb-2.5">
+        <i class="ri-checkbox-circle-line text-lg" aria-hidden="true"></i>
       </div>
-      <div class="text-2xl sm:text-3xl font-bold text-[#019fcb]">
+      <div class="text-xl sm:text-2xl font-bold text-[#00205b] tracking-tight">
         <span class="lang-en">{en.metrics.launchDate}</span>
         <span class="lang-es">{es.metrics.launchDate}</span>
       </div>
-      <div class="text-xs sm:text-sm text-gray-500 mt-1 font-medium">
-        <span class="lang-en">{en.metrics.launchLabel}</span>
-        <span class="lang-es">{es.metrics.launchLabel}</span>
+      <div class="text-xs text-slate-500 group-hover:text-[#00205b] mt-1 font-medium transition-colors">
+        <span class="lang-en">International Registration&nbsp;→</span>
+        <span class="lang-es">Inscripción Internacional&nbsp;→</span>
       </div>
-    </div>
+    </a>
 
-    <!-- Stat 3: Fechas de la Feria -->
-    <div class="pt-4 md:pt-0 px-3">
-      <div class="inline-flex p-3 rounded-full bg-[#00205b]/5 text-[#00205b] mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        </svg>
+    <!-- Stat 3: Fechas -->
+    <div class="pt-3 md:pt-0 px-3">
+      <div class="inline-flex w-10 h-10 items-center justify-center rounded-full bg-slate-100 text-[#00205b] mb-2.5">
+        <i class="ri-calendar-event-line text-lg" aria-hidden="true"></i>
       </div>
-      <div class="text-2xl sm:text-3xl font-bold text-[#00205b]">
+      <div class="text-xl sm:text-2xl font-bold text-[#1a1a1a] tracking-tight">
         <span class="lang-en">{en.metrics.fairDates}</span>
         <span class="lang-es">{es.metrics.fairDates}</span>
       </div>
-      <div class="text-xs sm:text-sm text-gray-500 mt-1 font-medium">
+      <div class="text-xs text-slate-500 mt-1 font-medium">
         <span class="lang-en">{en.metrics.fairLabel}</span>
         <span class="lang-es">{es.metrics.fairLabel}</span>
       </div>
     </div>
 
-    <!-- Stat 4: Sede Segura & Premium -->
-    <div class="pt-4 md:pt-0 px-3">
-      <div class="inline-flex p-3 rounded-full bg-[#019fcb]/10 text-[#019fcb] mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-        </svg>
+    <!-- Stat 4: Hotel Sede -->
+    <a href="#hotel" class="pt-3 md:pt-0 px-3 group block">
+      <div class="inline-flex w-10 h-10 items-center justify-center rounded-full bg-slate-100 text-[#00205b] group-hover:bg-[#00205b] group-hover:text-white transition-colors mb-2.5">
+        <i class="ri-hotel-line text-lg" aria-hidden="true"></i>
       </div>
-      <div class="text-2xl sm:text-3xl font-bold text-[#1a1a1a]">
+      <div class="text-xl sm:text-2xl font-bold text-[#1a1a1a] tracking-tight">
         <span class="lang-en">{en.metrics.venueType}</span>
         <span class="lang-es">{es.metrics.venueType}</span>
       </div>
-      <div class="text-xs sm:text-sm text-gray-500 mt-1 font-medium">
-        <span class="lang-en">{en.metrics.venueLabel}</span>
-        <span class="lang-es">{es.metrics.venueLabel}</span>
+      <div class="text-xs text-slate-500 group-hover:text-[#00205b] mt-1 font-medium transition-colors">
+        <span class="lang-en">Official Venue &amp; Hotel&nbsp;→</span>
+        <span class="lang-es">Hotel Sede Oficial&nbsp;→</span>
       </div>
-    </div>
+    </a>
 
   </div>
 </section>

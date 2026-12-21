@@ -7,112 +7,72 @@ import item4 from '../assets/img/item (4).webp';
 import item1 from '../assets/img/item (1).webp';
 
 const { en, es } = translations;
+
+const highlightIcons = ['ri-sun-line', 'ri-shield-check-line', 'ri-restaurant-line'];
 ---
 
-<section id="venue" class="py-20 sm:py-28 bg-white relative overflow-hidden">
+<section id="venue" class="py-16 sm:py-24 bg-white relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header con animación ScrollTrigger -->
-    <div class="section-reveal-header text-center max-w-3xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#019fcb]/10 text-[#019fcb] text-xs font-bold uppercase tracking-wider mb-3">
+
+    <!-- Section Header (sobrio y editorial) -->
+    <div class="section-reveal-header text-center max-w-2xl mx-auto mb-14">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mb-2">
         <span class="lang-en">{en.venue.badge}</span>
         <span class="lang-es">{es.venue.badge}</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-4">
-        <span class="lang-en font-normal">Isla de Margarita</span>
-        <span class="lang-es font-normal">Isla de Margarita</span>
-        <span class="text-[#019fcb] block text-2xl sm:text-3xl mt-1 font-semibold">
-          <span class="lang-en">{en.venue.subtitle}</span>
-          <span class="lang-es">{es.venue.subtitle}</span>
-        </span>
+      </p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-3">
+        <span class="font-medium">Isla de Margarita</span>
       </h2>
+      <p class="text-base sm:text-lg text-slate-500 leading-relaxed">
+        <span class="lang-en">{en.venue.subtitle}</span>
+        <span class="lang-es">{es.venue.subtitle}</span>
+      </p>
     </div>
 
-    <!-- Content Grid: Text & Highlights + Visual Cards -->
+    <!-- Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      
-      <!-- Left Column: Story & Descriptions -->
+
+      <!-- Left Column: Concise Copy + 3 Clean Highlights -->
       <div class="lg:col-span-6 space-y-6">
-        <div class="section-reveal-header prose text-gray-600 leading-relaxed text-base sm:text-lg">
-          <p>
-            <span class="lang-en">{en.venue.desc1}</span>
-            <span class="lang-es">{es.venue.desc1}</span>
-          </p>
-          <p class="mt-4">
-            <span class="lang-en">{en.venue.desc2}</span>
-            <span class="lang-es">{es.venue.desc2}</span>
-          </p>
-        </div>
+        <p class="section-reveal-header text-slate-600 leading-relaxed text-base sm:text-lg">
+          <span class="lang-en">{en.venue.desc1}</span>
+          <span class="lang-es">{es.venue.desc1}</span>
+        </p>
 
-        <!-- 3 Feature Highlight Cards (Stagger Reveal) -->
-        <div class="section-reveal-grid grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-          
-          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-[#019fcb]/30 transition-all duration-300 hover:shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-[#019fcb]/10 text-[#019fcb] flex items-center justify-center mb-3">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-              </svg>
+        <div class="section-reveal-grid grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          {en.venue.highlights.map((h, i) => (
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors">
+              <div class="w-9 h-9 rounded-lg bg-white border border-slate-200/70 text-[#00205b] flex items-center justify-center mb-3">
+                <i class={`${highlightIcons[i]} text-lg`} aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-sm text-[#1a1a1a] mb-1">
+                <span class="lang-en">{h.title}</span>
+                <span class="lang-es">{es.venue.highlights[i].title}</span>
+              </h4>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                <span class="lang-en">{h.desc}</span>
+                <span class="lang-es">{es.venue.highlights[i].desc}</span>
+              </p>
             </div>
-            <h4 class="font-bold text-sm text-[#212c3f] mb-1">
-              <span class="lang-en">{en.venue.highlights[0].title}</span>
-              <span class="lang-es">{es.venue.highlights[0].title}</span>
-            </h4>
-            <p class="text-xs text-gray-500 leading-normal">
-              <span class="lang-en">{en.venue.highlights[0].desc}</span>
-              <span class="lang-es">{es.venue.highlights[0].desc}</span>
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-[#019fcb]/30 transition-all duration-300 hover:shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-[#212c3f]/10 text-[#212c3f] flex items-center justify-center mb-3">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-              </svg>
-            </div>
-            <h4 class="font-bold text-sm text-[#212c3f] mb-1">
-              <span class="lang-en">{en.venue.highlights[1].title}</span>
-              <span class="lang-es">{es.venue.highlights[1].title}</span>
-            </h4>
-            <p class="text-xs text-gray-500 leading-normal">
-              <span class="lang-en">{en.venue.highlights[1].desc}</span>
-              <span class="lang-es">{es.venue.highlights[1].desc}</span>
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-[#019fcb]/30 transition-all duration-300 hover:shadow-sm">
-            <div class="w-10 h-10 rounded-lg bg-[#019fcb]/10 text-[#019fcb] flex items-center justify-center mb-3">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18z"></path>
-              </svg>
-            </div>
-            <h4 class="font-bold text-sm text-[#212c3f] mb-1">
-              <span class="lang-en">{en.venue.highlights[2].title}</span>
-              <span class="lang-es">{es.venue.highlights[2].title}</span>
-            </h4>
-            <p class="text-xs text-gray-500 leading-normal">
-              <span class="lang-en">{en.venue.highlights[2].desc}</span>
-              <span class="lang-es">{es.venue.highlights[2].desc}</span>
-            </p>
-          </div>
-
+          ))}
         </div>
       </div>
 
-      <!-- Right Column: Visual Showcase con <Image /> de astro:assets -->
+      <!-- Right Column: Visual Showcase -->
       <div class="section-reveal-card lg:col-span-6 grid grid-cols-2 gap-4">
         <div class="space-y-4">
-          <div class="overflow-hidden rounded-2xl shadow-md group">
+          <div class="overflow-hidden rounded-2xl shadow-sm group bg-slate-100">
             <Image
               src={item6}
               width={400}
               height={300}
               format="webp"
               quality={85}
-              alt="Margarita Island beach and coastline"
+              alt="Margarita Island"
               class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </div>
-          <div class="overflow-hidden rounded-2xl shadow-md group">
+          <div class="overflow-hidden rounded-2xl shadow-sm group bg-slate-100">
             <Image
               src={item8}
               width={400}
@@ -125,18 +85,18 @@ const { en, es } = translations;
           </div>
         </div>
         <div class="space-y-4 pt-6">
-          <div class="overflow-hidden rounded-2xl shadow-md group">
+          <div class="overflow-hidden rounded-2xl shadow-sm group bg-slate-100">
             <Image
               src={item4}
               width={400}
               height={260}
               format="webp"
               quality={85}
-              alt="Gastronomy and luxury venues in Margarita"
+              alt="Gastronomy and venues in Margarita"
               class="w-full h-44 object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </div>
-          <div class="overflow-hidden rounded-2xl shadow-md group">
+          <div class="overflow-hidden rounded-2xl shadow-sm group bg-slate-100">
             <Image
               src={item1}
               width={400}

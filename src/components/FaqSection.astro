@@ -4,20 +4,20 @@ import { translations } from '../data/i18n';
 const { en, es } = translations;
 ---
 
-<section id="faq" class="py-20 sm:py-28 bg-white relative">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+<section id="faq" class="py-16 sm:py-24 bg-white relative">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
     <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto mb-16 section-reveal-header">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#019fcb]/10 text-[#019fcb] text-xs font-bold uppercase tracking-wider mb-3">
+    <div class="text-center max-w-2xl mx-auto mb-12 section-reveal-header">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mb-2">
         <span class="lang-en">{en.faq.badge}</span>
         <span class="lang-es">{es.faq.badge}</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-4">
-        <span class="lang-en">Frequently Asked <strong class="font-semibold text-[#00205b]">Questions</strong></span>
-        <span class="lang-es">Preguntas <strong class="font-semibold text-[#00205b]">Frecuentes</strong></span>
+      </p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-3">
+        <span class="lang-en">Frequently Asked <strong class="font-medium text-[#00205b]">Questions</strong></span>
+        <span class="lang-es">Preguntas <strong class="font-medium text-[#00205b]">Frecuentes</strong></span>
       </h2>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+      <p class="text-base text-slate-500">
         <span class="lang-en">{en.faq.subtitle}</span>
         <span class="lang-es">{es.faq.subtitle}</span>
       </p>
@@ -36,10 +36,8 @@ const { en, es } = translations;
               <span class="lang-en">{item.question}</span>
               <span class="lang-es">{es.faq.items[index].question}</span>
             </span>
-            <span class="faq-icon w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0 transition-transform duration-300 text-[#019fcb]">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
+            <span class="faq-icon w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 transition-transform duration-300 text-[#00205b]">
+              <i class="ri-arrow-down-s-line text-lg" aria-hidden="true"></i>
             </span>
           </button>
           

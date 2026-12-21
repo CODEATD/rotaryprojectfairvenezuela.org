@@ -4,54 +4,27 @@ import { translations } from '../data/i18n';
 const { en, es } = translations;
 ---
 
-<section id="newsletter" class="py-20 sm:py-28 bg-gradient-to-b from-white via-gray-50 to-white relative overflow-hidden">
-  
-  <!-- Subtle decorative circles -->
-  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#019fcb]/5 blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#00205b]/5 blur-3xl pointer-events-none"></div>
+<section id="newsletter" class="py-16 sm:py-24 bg-[#f8fafc] border-t border-slate-100 relative overflow-hidden">
 
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    
-    <!-- Welcome to Venezuela Banner Card (Slide 11) -->
-    <div class="text-center mb-12 section-reveal-header">
-      <div class="inline-flex items-center gap-2 mb-3">
-        <!-- SVG Heart with Venezuelan colors / Rotary warmth -->
-        <svg class="w-12 h-12 text-[#019fcb] mx-auto animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" fill="#f7a81b" fill-opacity="0.2" stroke="#019fcb" stroke-width="2"></path>
-        </svg>
-      </div>
-      <h3 class="text-xl sm:text-2xl font-bold tracking-wider text-[#00205b] uppercase">
-        <span class="lang-en">We Want to Welcome You to Venezuela!</span>
-        <span class="lang-es">¡Queremos Darte la Bienvenida a Venezuela!</span>
-      </h3>
-    </div>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
     <!-- Main Newsletter Card -->
-    <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-gray-100 text-center relative overflow-hidden section-reveal-card">
-      
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#019fcb]/10 text-[#019fcb] text-xs font-bold uppercase tracking-wider mb-4">
+    <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200/80 text-center section-reveal-card">
+
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mb-2">
         <span class="lang-en">{en.newsletter.badge}</span>
         <span class="lang-es">{es.newsletter.badge}</span>
-      </div>
+      </p>
 
-      <h2 class="text-3xl sm:text-4xl font-light text-[#1a1a1a] tracking-tight mb-3">
-        <span class="lang-en font-normal">{en.newsletter.title}</span>
-        <span class="lang-es font-normal">{es.newsletter.title}</span>
+      <h2 class="text-2xl sm:text-3xl font-light text-[#1a1a1a] tracking-tight mb-3">
+        <span class="lang-en font-medium">{en.newsletter.title}</span>
+        <span class="lang-es font-medium">{es.newsletter.title}</span>
       </h2>
 
-      <p class="text-sm sm:text-base text-gray-600 max-w-xl mx-auto mb-6 leading-relaxed">
+      <p class="text-sm sm:text-base text-slate-500 max-w-lg mx-auto mb-7 leading-relaxed">
         <span class="lang-en">{en.newsletter.subtitle}</span>
         <span class="lang-es">{es.newsletter.subtitle}</span>
       </p>
-
-      <!-- Key Launch Date Notice -->
-      <div class="inline-flex items-center gap-2 bg-[#00205b]/5 text-[#00205b] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold mb-8">
-        <svg class="w-4 h-4 text-[#019fcb]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        </svg>
-        <span class="lang-en">{en.newsletter.countdownNote}</span>
-        <span class="lang-es">{es.newsletter.countdownNote}</span>
-      </div>
 
       <!-- Form -->
       <form id="newsletter-form" class="max-w-lg mx-auto space-y-3" novalidate>
@@ -65,15 +38,14 @@ const { en, es } = translations;
               placeholder="Your email address..."
               data-placeholder-en={en.newsletter.placeholder}
               data-placeholder-es={es.newsletter.placeholder}
-              class="w-full px-5 py-3.5 rounded-full border border-gray-300 focus:border-[#019fcb] focus:ring-2 focus:ring-[#019fcb]/20 outline-none transition-all duration-200 text-sm text-gray-800 placeholder-gray-400"
+              class="w-full px-5 py-3.5 rounded-full border border-slate-300 focus:border-[#00205b] focus:ring-2 focus:ring-[#00205b]/15 outline-none transition-all duration-200 text-sm text-gray-800 placeholder-gray-400"
             />
           </div>
-          
+
           <button
             type="submit"
             id="newsletter-submit"
-            class="gsap-dynamic-btn px-8 py-3.5 rounded-full bg-[#019fcb] hover:bg-[#0188ae] text-white font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            style="box-shadow: 0 4px 18px rgba(1, 159, 203, 0.35);"
+            class="gsap-dynamic-btn px-7 py-3.5 rounded-full bg-[#00205b] hover:bg-[#019fcb] text-white font-semibold text-sm transition-colors shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <span id="btn-text-normal">
               <span class="lang-en">{en.newsletter.button}</span>
@@ -89,7 +61,7 @@ const { en, es } = translations;
         <!-- Feedback Alert Messages -->
         <div id="newsletter-feedback" class="hidden text-xs sm:text-sm font-medium py-3 px-4 rounded-xl mt-3 transition-all duration-200 text-left"></div>
 
-        <p class="text-[0.75rem] text-gray-400 mt-4">
+        <p class="text-xs text-slate-400 mt-4">
           <span class="lang-en">{en.newsletter.privacy}</span>
           <span class="lang-es">{es.newsletter.privacy}</span>
         </p>
@@ -160,8 +132,8 @@ const { en, es } = translations;
           // Mensaje de éxito
           feedback.className = 'text-xs sm:text-sm font-medium py-3 px-4 rounded-xl mt-3 bg-emerald-50 text-emerald-800 border border-emerald-200 block';
           feedback.textContent = isEs
-            ? '¡Excelente! Tu correo ha sido registrado. Te notificaremos de inmediato el 15 de noviembre.'
-            : 'Thank you! You are on the priority list. We will send you full details on November 15th.';
+            ? '¡Excelente! Tu correo ha sido registrado. Recibirás novedades oficiales del comité organizador.'
+            : 'Thank you! You are subscribed to official updates from the organizing committee.';
           
           form.reset();
         } catch (err) {

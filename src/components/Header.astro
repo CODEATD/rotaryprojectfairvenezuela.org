@@ -23,18 +23,18 @@ const { en, es } = translations;
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex items-center gap-8 text-[0.92rem] font-medium text-[#212c3f]">
+    <nav class="hidden lg:flex items-center gap-7 text-[0.9rem] font-medium text-[#212c3f]">
       <a href="#venue" class="hover:text-[#019fcb] transition-colors duration-200">
         <span class="lang-en">{en.nav.venue}</span>
         <span class="lang-es">{es.nav.venue}</span>
       </a>
+      <a href="#hotel" class="hover:text-[#019fcb] transition-colors duration-200 font-semibold text-[#00205b]">
+        <span class="lang-en">{en.nav.hotel}</span>
+        <span class="lang-es">{es.nav.hotel}</span>
+      </a>
       <a href="#experience" class="hover:text-[#019fcb] transition-colors duration-200">
         <span class="lang-en">{en.nav.whatToExpect}</span>
         <span class="lang-es">{es.nav.whatToExpect}</span>
-      </a>
-      <a href="#project" class="hover:text-[#019fcb] transition-colors duration-200">
-        <span class="lang-en">{en.nav.featuredProject}</span>
-        <span class="lang-es">{es.nav.featuredProject}</span>
       </a>
       <a href="#tours" class="hover:text-[#019fcb] transition-colors duration-200">
         <span class="lang-en">{en.nav.tours}</span>
@@ -61,14 +61,13 @@ const { en, es } = translations;
         <span class="btn-label-es text-gray-500">ES</span>
       </button>
 
-      <!-- CTA Newsletter Button con GSAP dynamic tween (Solo desktop; en mobile se muestra dentro del menú full-width) -->
+      <!-- CTA Primary Registration Button con GSAP dynamic tween -->
       <a
-        href="#newsletter"
-        class="gsap-dynamic-btn header-cta-btn hidden lg:inline-flex items-center justify-center bg-[#019fcb] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-200"
-        style="box-shadow: 0 4px 15px rgba(1, 159, 203, 0.25);"
+        href="#register"
+        class="gsap-dynamic-btn header-cta-btn hidden lg:inline-flex items-center justify-center gap-1.5 bg-[#00205b] hover:bg-[#019fcb] text-white text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm transition-colors duration-200"
       >
-        <span class="lang-en">{en.nav.newsletter}</span>
-        <span class="lang-es">{es.nav.newsletter}</span>
+        <span class="lang-en">{en.nav.register}</span>
+        <span class="lang-es">{es.nav.register}</span>
       </a>
 
       <!-- Mobile Hamburger Button -->
@@ -97,6 +96,10 @@ const { en, es } = translations;
           <span class="lang-en">{en.nav.venue}</span>
           <span class="lang-es">{es.nav.venue}</span>
         </a>
+        <a href="#hotel" class="mobile-nav-link block text-xl font-semibold text-[#00205b] hover:text-[#019fcb] py-1 border-b border-gray-50">
+          <span class="lang-en">{en.nav.hotel} (Sunsol Unik)</span>
+          <span class="lang-es">{es.nav.hotel} (Sunsol Unik)</span>
+        </a>
         <a href="#experience" class="mobile-nav-link block text-xl font-medium text-[#212c3f] hover:text-[#019fcb] py-1 border-b border-gray-50">
           <span class="lang-en">{en.nav.whatToExpect}</span>
           <span class="lang-es">{es.nav.whatToExpect}</span>
@@ -117,11 +120,11 @@ const { en, es } = translations;
 
       <div class="pt-4 space-y-3">
         <a
-          href="#newsletter"
-          class="mobile-nav-link w-full inline-flex items-center justify-center bg-[#019fcb] text-white font-semibold py-3.5 rounded-full text-center uppercase text-sm tracking-wider shadow-md"
+          href="#register"
+          class="mobile-nav-link w-full inline-flex items-center justify-center bg-[#00205b] text-white font-semibold py-3.5 rounded-full text-center uppercase text-sm tracking-wider shadow-sm"
         >
-          <span class="lang-en">{en.nav.newsletter}</span>
-          <span class="lang-es">{es.nav.newsletter}</span>
+          <span class="lang-en">International Registration</span>
+          <span class="lang-es">Inscripción Internacional</span>
         </a>
       </div>
     </div>
