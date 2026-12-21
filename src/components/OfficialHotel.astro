@@ -1,0 +1,443 @@
+---
+import { Image } from 'astro:assets';
+import { EXTERNAL_LINKS, HOTEL_COORDS } from '../data/links';
+
+import fachadaImg from '../assets/img/hotel/fachada.webp';
+import salonImg from '../assets/img/hotel/salon.webp';
+import piscinaImg from '../assets/img/hotel/piscina.webp';
+import habKingImg from '../assets/img/hotel/hab-king.webp';
+import habDobleImg from '../assets/img/hotel/hab-doble.webp';
+import restauranteImg from '../assets/img/hotel/restaurante.webp';
+import lobbyImg from '../assets/img/hotel/lobby.webp';
+
+const gallery = [
+  { id: 'facade', src: fachadaImg, labelEn: 'Exterior', labelEs: 'Fachada' },
+  { id: 'salon', src: salonImg, labelEn: 'Convention Hall · 400 pax', labelEs: 'Gran Salón · 400 pax' },
+  { id: 'pool', src: piscinaImg, labelEn: 'Panoramic Pool', labelEs: 'Piscina Panorámica' },
+  { id: 'king', src: habKingImg, labelEn: 'King Deluxe', labelEs: 'Hab. King Deluxe' },
+  { id: 'double', src: habDobleImg, labelEn: 'Double Deluxe', labelEs: 'Hab. Doble Deluxe' },
+  { id: 'restaurant', src: restauranteImg, labelEn: 'Restaurant 18/03', labelEs: 'Restaurante 18/03' },
+  { id: 'lobby', src: lobbyImg, labelEn: 'Lobby & Xe Bar', labelEs: 'Lobby y Xe Bar' },
+];
+---
+
+<section id="hotel" class="py-16 sm:py-24 bg-[#f8fafc] border-t border-slate-100 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="section-reveal-header text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mb-2">
+        <span class="lang-en">Official Venue &amp; Accommodations</span>
+        <span class="lang-es">Sede Oficial y Alojamiento</span>
+      </p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1a1a1a] tracking-tight mb-2">
+        <strong class="font-medium text-[#00205b]">Sunsol Unik</strong> Luxury Hotel
+      </h2>
+      <p class="text-sm sm:text-base text-slate-500">
+        <span class="lang-en">5-Star Urban Hotel · Pampatar, Margarita Island</span>
+        <span class="lang-es">Hotel 5 Estrellas · Pampatar, Isla de Margarita</span>
+      </p>
+    </div>
+
+    <!-- Main Showcase: Photo Stage + Concise Specs -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+
+      <!-- Left (7 cols): Clean Photo Viewer (no heavy text overlay) -->
+      <div class="lg:col-span-7 space-y-3 section-reveal-card">
+        <div class="relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[16/10]">
+          {gallery.map((item, idx) => (
+            <div
+              class={`hotel-slide absolute inset-0 transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
+              data-hotel-slide={idx}
+            >
+              <Image
+                src={item.src}
+                width={1200}
+                height={750}
+                format="webp"
+                quality={85}
+                alt={`Sunsol Unik Luxury Hotel — ${item.labelEn}`}
+                loading="eager"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-medium tracking-wide">
+                <span class="lang-en">{item.labelEn}</span>
+                <span class="lang-es">{item.labelEs}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+          {gallery.map((item, idx) => (
+            <button
+              type="button"
+              data-hotel-thumb={idx}
+              aria-label={item.labelEn}
+              class={`hotel-thumb relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all duration-200 cursor-pointer focus:outline-none ${
+                idx === 0
+                  ? 'border-[#00205b] opacity-100'
+                  : 'border-transparent opacity-65 hover:opacity-100'
+              }`}
+            >
+              <Image
+                src={item.src}
+                width={220}
+                height={165}
+                format="webp"
+                quality={75}
+                alt={item.labelEn}
+                loading="eager"
+                class="w-full h-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right (5 cols): Concise Technical Specs -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6 section-reveal-card">
+        <div>
+          <h3 class="text-xl font-semibold text-[#1a1a1a] mb-1">
+            <span class="lang-en">Fair &amp; Stay Under One Roof</span>
+            <span class="lang-es">Feria y Hospedaje en un Solo Lugar</span>
+          </h3>
+          <p class="text-sm text-slate-500">
+            <span class="lang-en">Official exhibition venue and delegate hotel block.</span>
+            <span class="lang-es">Sede de exhibición y alojamiento oficial en Pampatar.</span>
+          </p>
+        </div>
+
+        <!-- 2 Clean Metric Boxes -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-2xl font-bold text-[#00205b]">176</div>
+            <div class="text-xs text-slate-500 font-medium">
+              <span class="lang-en">Deluxe Rooms &amp; Suites</span>
+              <span class="lang-es">Habitaciones Deluxe</span>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-2xl font-bold text-[#00205b]">400</div>
+            <div class="text-xs text-slate-500 font-medium">
+              <span class="lang-en">Convention Hall Pax</span>
+              <span class="lang-es">Capacidad Gran Salón</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp 1-line Amenities -->
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex items-center gap-3">
+            <i class="ri-hotel-bed-line text-[#00205b] text-base shrink-0" aria-hidden="true"></i>
+            <span class="lang-en">120 Double, 40 King Deluxe &amp; 16 Suites</span>
+            <span class="lang-es">120 Doble, 40 King Deluxe y 16 Suites</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="ri-restaurant-2-line text-[#00205b] text-base shrink-0" aria-hidden="true"></i>
+            <span class="lang-en">Restaurant 18/03, Snack La Terraza &amp; Xe Bar</span>
+            <span class="lang-es">Restaurante 18/03, Snack La Terraza y Xe Bar</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="ri-water-flash-line text-[#00205b] text-base shrink-0" aria-hidden="true"></i>
+            <span class="lang-en">2 Panoramic Pools, Jacuzzi &amp; Sunsol Beach Pass</span>
+            <span class="lang-es">2 Piscinas panorámicas, Jacuzzi y Sunsol Pass</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <i class="ri-heart-pulse-line text-[#00205b] text-base shrink-0" aria-hidden="true"></i>
+            <span class="lang-en">Complimentary Gold's Gym at Parque Costazul</span>
+            <span class="lang-es">Acceso incluido a Gold's Gym (Parque Costazul)</span>
+          </li>
+        </ul>
+
+        <!-- CTAs -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <a
+            href="#register"
+            class="gsap-dynamic-btn flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#00205b] hover:bg-[#019fcb] text-white text-xs sm:text-sm font-semibold tracking-wide transition-colors"
+          >
+            <span class="lang-en">View Packages</span>
+            <span class="lang-es">Ver Paquetes</span>
+            <i class="ri-arrow-right-line text-sm" aria-hidden="true"></i>
+          </a>
+          <a
+            href={EXTERNAL_LINKS.hotelWebsite}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[#1a1a1a] text-xs sm:text-sm font-medium transition-colors"
+          >
+            <span class="lang-en">Hotel Website</span>
+            <span class="lang-es">Web del Hotel</span>
+            <i class="ri-external-link-line text-sm" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Location Map (Leaflet + OpenStreetMap + Rotary Wheel Pin) -->
+    <div class="section-reveal-card bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Map Canvas (7 cols) -->
+      <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[360px] bg-slate-100">
+        <div
+          id="hotel-leaflet-map"
+          class="w-full h-full min-h-[300px] sm:min-h-[360px] z-10"
+          data-lat={HOTEL_COORDS.lat}
+          data-lng={HOTEL_COORDS.lng}
+          data-name={HOTEL_COORDS.name}
+          aria-label="Interactive map of Sunsol Unik Luxury Hotel in Pampatar, Margarita Island"
+        ></div>
+      </div>
+
+      <!-- Location Info (5 cols — monochrome icons, crisp copy) -->
+      <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-5 bg-white">
+        <div class="space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            <span class="lang-en">Location</span>
+            <span class="lang-es">Ubicación</span>
+          </p>
+
+          <h3 class="text-xl font-semibold text-[#1a1a1a]">
+            <span class="lang-en">Pampatar, Margarita Island</span>
+            <span class="lang-es">Pampatar, Isla de Margarita</span>
+          </h3>
+
+          <p class="text-sm text-slate-500">
+            <span class="lang-en">{HOTEL_COORDS.addressEn}</span>
+            <span class="lang-es">{HOTEL_COORDS.addressEs}</span>
+          </p>
+
+          <div class="space-y-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-slate-100 text-[#00205b] flex items-center justify-center shrink-0">
+                <i class="ri-plane-line text-base" aria-hidden="true"></i>
+              </span>
+              <span>
+                <span class="lang-en"><strong class="text-[#1a1a1a] font-semibold">~30 min from PMV Airport</strong> · Transfers included</span>
+                <span class="lang-es"><strong class="text-[#1a1a1a] font-semibold">~30 min del Aeropuerto (PMV)</strong> · Traslados incluidos</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-slate-100 text-[#00205b] flex items-center justify-center shrink-0">
+                <i class="ri-shopping-bag-3-line text-base" aria-hidden="true"></i>
+              </span>
+              <span>
+                <span class="lang-en"><strong class="text-[#1a1a1a] font-semibold">Next to Parque Costazul</strong> · Dining &amp; shopping</span>
+                <span class="lang-es"><strong class="text-[#1a1a1a] font-semibold">Junto al C.C. Parque Costazul</strong> · Compras y gastronomía</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-slate-100 text-[#00205b] flex items-center justify-center shrink-0">
+                <i class="ri-map-pin-2-line text-base" aria-hidden="true"></i>
+              </span>
+              <span>
+                <span class="lang-en"><strong class="text-[#1a1a1a] font-semibold">Pampatar Bay</strong> · Safe commercial &amp; coastal zone</span>
+                <span class="lang-es"><strong class="text-[#1a1a1a] font-semibold">Bahía de Pampatar</strong> · Corredor turístico seguro</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a
+            href={EXTERNAL_LINKS.hotelGoogleMaps}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#00205b] hover:bg-[#019fcb] text-white text-xs font-semibold transition-colors"
+          >
+            <i class="ri-map-2-line text-sm" aria-hidden="true"></i>
+            <span class="lang-en">Google Maps</span>
+            <span class="lang-es">Google Maps</span>
+          </a>
+          <a
+            href={EXTERNAL_LINKS.hotelOpenStreetMap}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#1a1a1a] text-xs font-medium transition-colors"
+          >
+            <i class="ri-compass-3-line text-sm" aria-hidden="true"></i>
+            <span>OpenStreetMap</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style is:global>
+  .rotary-map-pin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: #00205b;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 22px rgba(0, 32, 91, 0.35);
+    color: #f7a81b;
+  }
+  .rotary-map-pin::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 9px solid #00205b;
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: 14px !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14) !important;
+  }
+</style>
+
+<script>
+  import 'leaflet/dist/leaflet.css';
+  import L from 'leaflet';
+
+  // Crisp 24-tooth Rotary Wheel SVG (Rueda Rotaria)
+  const ROTARY_WHEEL_SVG = (() => {
+    const teeth = Array.from({ length: 24 }, (_, i) => {
+      const a = (i * 15 * Math.PI) / 180;
+      const x1 = 50 + 39 * Math.cos(a);
+      const y1 = 50 + 39 * Math.sin(a);
+      const x2 = 50 + 47 * Math.cos(a);
+      const y2 = 50 + 47 * Math.sin(a);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="5.2" stroke-linecap="butt"/>`;
+    }).join('');
+    const spokes = Array.from({ length: 6 }, (_, i) => {
+      const a = (i * 60 * Math.PI) / 180;
+      const x1 = 50 + 14 * Math.cos(a);
+      const y1 = 50 + 14 * Math.sin(a);
+      const x2 = 50 + 34 * Math.cos(a);
+      const y2 = 50 + 34 * Math.sin(a);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="4.5"/>`;
+    }).join('');
+    return `<svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${teeth}
+      <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="7.5"/>
+      ${spokes}
+      <circle cx="50" cy="50" r="13" stroke="currentColor" stroke-width="5.5"/>
+      <rect x="47.5" y="37" width="5" height="6" fill="#00205b"/>
+    </svg>`;
+  })();
+
+  function setupHotelGallery() {
+    const slides = document.querySelectorAll('.hotel-slide');
+    const thumbs = document.querySelectorAll('.hotel-thumb');
+    if (slides.length === 0 || thumbs.length === 0) return;
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const idx = Number((thumb as HTMLElement).dataset.hotelThumb || 0);
+        slides.forEach((s, i) => {
+          if (i === idx) {
+            s.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+            s.classList.add('opacity-100', 'z-10');
+          } else {
+            s.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+            s.classList.remove('opacity-100', 'z-10');
+          }
+        });
+        thumbs.forEach((t, i) => {
+          if (i === idx) {
+            t.classList.add('border-[#00205b]', 'opacity-100');
+            t.classList.remove('border-transparent', 'opacity-65');
+          } else {
+            t.classList.remove('border-[#00205b]', 'opacity-100');
+            t.classList.add('border-transparent', 'opacity-65');
+          }
+        });
+      });
+    });
+  }
+
+  function initHotelLeafletMap() {
+    const mapEl = document.getElementById('hotel-leaflet-map');
+    if (!mapEl || mapEl.dataset.mapReady === 'true') return;
+    mapEl.dataset.mapReady = 'true';
+
+    const lat = Number(mapEl.dataset.lat || 10.9905);
+    const lng = Number(mapEl.dataset.lng || -63.82482);
+    const name = mapEl.dataset.name || 'Sunsol Unik Luxury Hotel';
+
+    const map = L.map(mapEl, {
+      center: [lat, lng],
+      zoom: 15,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const customPin = L.divIcon({
+      className: 'rotary-map-pin-wrapper',
+      html: `<div class="rotary-map-pin">${ROTARY_WHEEL_SVG}</div>`,
+      iconSize: [44, 52],
+      iconAnchor: [22, 50],
+      popupAnchor: [0, -46],
+    });
+
+    const isEs = document.documentElement.lang === 'es';
+    const marker = L.marker([lat, lng], { icon: customPin }).addTo(map);
+
+    function getPopupHtml(lang: string) {
+      const subtitle =
+        lang === 'es'
+          ? 'Sede Oficial · Feria de Proyectos 2027'
+          : 'Official Venue · Project Fair 2027';
+      const cta = lang === 'es' ? 'Abrir en Google Maps →' : 'Open in Google Maps →';
+      return `
+        <div style="font-family: 'Open Sans', sans-serif; min-width: 185px; padding: 2px;">
+          <div style="font-weight: 700; color: #00205b; font-size: 13px; margin-bottom: 2px;">${name}</div>
+          <div style="font-size: 11px; color: #64748b; margin-bottom: 6px;">${subtitle}</div>
+          <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener noreferrer" style="font-size: 11px; font-weight: 600; color: #00205b; text-decoration: none;">${cta}</a>
+        </div>
+      `;
+    }
+
+    marker.bindPopup(getPopupHtml(isEs ? 'es' : 'en')).openPopup();
+
+    window.addEventListener('languageChanged', (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      marker.setPopupContent(getPopupHtml(detail?.lang || 'en'));
+    });
+
+    setTimeout(() => map.invalidateSize(), 400);
+  }
+
+  function setupHotelSection() {
+    setupHotelGallery();
+    const mapEl = document.getElementById('hotel-leaflet-map');
+    if (!mapEl) return;
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            initHotelLeafletMap();
+            obs.disconnect();
+          }
+        },
+        { rootMargin: '250px' }
+      );
+      obs.observe(mapEl);
+    } else {
+      initHotelLeafletMap();
+    }
+  }
+
+  setupHotelSection();
+  document.addEventListener('astro:page-load', setupHotelSection);
+</script>
